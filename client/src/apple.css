@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Apple Human Interface refinement layer (loaded after styles.css).
+   Principles: Clarity (type, spacing on an 8-pt grid), Deference (content
+   first, quiet chrome), Depth (translucent materials, layered motion).
+   Motion uses spring-like easing, responds to touch, and is switched off
+   for people who ask for reduced motion.
+   ========================================================================== */
+:root{
+  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,.8,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  --r-s:10px;--r-m:14px;--r-l:20px;
+  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Figtree Variable",Figtree,"Segoe UI",system-ui,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Bricolage Grotesque Variable","Segoe UI",system-ui,sans-serif;
+  --material:color-mix(in srgb,var(--bg) 72%,transparent);
+}
+body{font-family:var(--font-ui);font-size:15px;line-height:1.47;letter-spacing:-.011em}
+h1,h2,h3,h4{font-family:var(--font-display)}
+h2{font-size:34px;font-weight:700;letter-spacing:-.034em;line-height:1.08;margin:4px 0 24px}   /* Large Title */
+h3{font-size:19px;font-weight:650;letter-spacing:-.02em}
+small{font-size:13px}
+::selection{background:var(--accent-soft)}
+
+/* Depth: translucent materials for the bars that float over content */
+.topbar{background:var(--material);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
+.side{-webkit-backdrop-filter:saturate(160%) blur(24px);backdrop-filter:saturate(160%) blur(24px)}
+.menu,.usermenu,.pop,.palette-in{-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);border-radius:var(--r-l)}
+
+/* Surfaces and shapes: continuous corners, hairline borders, soft depth */
+.card,.tile,.panel,.stat{border-radius:var(--r-l);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.card:hover,.tile:hover,.stat:hover{border-color:var(--line2)}
+a.tile:hover,a.stat:hover,.tile[role=button]:hover{transform:translateY(-3px);box-shadow:var(--shadow-pop)}
+input,select,textarea{border-radius:var(--r-s);min-height:44px;transition:border-color .2s,box-shadow .25s var(--ease),background .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* Controls: 44-pt targets, press feedback */
+.btn{min-height:44px;border-radius:12px;font-weight:600;letter-spacing:-.011em;transition:transform .22s var(--spring),background .2s,box-shadow .25s,filter .2s;will-change:transform}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.96);filter:brightness(.95)}
+.iconbtn,.avatar{transition:transform .22s var(--spring),background .2s}.iconbtn:hover,.avatar:hover{transform:scale(1.07)}.iconbtn:active,.avatar:active{transform:scale(.92)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* Segmented control feel for tabs */
+.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;max-width:100%;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{border-radius:9px;padding:7px 15px;border:0;transition:background .25s var(--ease),color .2s,box-shadow .25s}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected=true],.tabs button.on,.tabs button.active{background:var(--raise);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.18),0 0 0 1px var(--line)}
+
+/* Tables: quiet, roomy, tactile rows */
+tbody tr{transition:background .15s}
+th{font-weight:600;font-size:12.5px;color:var(--mut);letter-spacing:0}
+
+/* ---- Motion ---- */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes sheet{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-4%,0) scale(1.08)}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}50%{box-shadow:0 0 0 8px transparent}}
+@keyframes pulseDot{0%{transform:scale(.8);opacity:.9}70%{transform:scale(2.2);opacity:0}100%{opacity:0}}
+.page{animation:pagein .45s var(--ease) both}
+/* Staggered entrance for rows of cards, one orchestrated moment per screen */
+.page .grid>*,.page .stats>*,.page .tiles>*,.page .sysgrid>*,.page .seglist>li,.page .rowlist>li{animation:rise .6s var(--ease) both}
+.page .grid>*:nth-child(1),.page .stats>*:nth-child(1),.page .tiles>*:nth-child(1),.page .sysgrid>*:nth-child(1){animation-delay:.04s}
+.page .grid>*:nth-child(2),.page .stats>*:nth-child(2),.page .tiles>*:nth-child(2),.page .sysgrid>*:nth-child(2){animation-delay:.10s}
+.page .grid>*:nth-child(3),.page .stats>*:nth-child(3),.page .tiles>*:nth-child(3),.page .sysgrid>*:nth-child(3){animation-delay:.16s}
+.page .grid>*:nth-child(4),.page .stats>*:nth-child(4),.page .tiles>*:nth-child(4),.page .sysgrid>*:nth-child(4){animation-delay:.22s}
+.page .grid>*:nth-child(n+5),.page .stats>*:nth-child(n+5),.page .tiles>*:nth-child(n+5),.page .sysgrid>*:nth-child(n+5){animation-delay:.28s}
+.page .rowlist>li:nth-child(1){animation-delay:.05s}.page .rowlist>li:nth-child(2){animation-delay:.09s}.page .rowlist>li:nth-child(3){animation-delay:.13s}.page .rowlist>li:nth-child(4){animation-delay:.17s}.page .rowlist>li:nth-child(n+5){animation-delay:.21s}
+.scrim{animation:fade .25s var(--ease)}.palette-in,.menu,.usermenu,.pop{animation:sheet .32s var(--spring) both;transform-origin:top center}
+.toast{animation:slideIn .45s var(--spring) both}
+.skel{background:linear-gradient(100deg,var(--surface2) 30%,var(--raise) 50%,var(--surface2) 70%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.nav-ind{transition:transform .5s var(--spring),height .4s var(--ease),opacity .3s}
+.nav a{transition:color .2s,background .2s,transform .25s var(--spring)}.nav a:active{transform:scale(.97)}
+.badge,.pill,.chip{transition:transform .2s var(--spring)}.badge:hover,.pill:hover{transform:scale(1.05)}
+.offline-strip{animation:slideIn .4s var(--spring)}
+.bar>i,.bar>span,.meter>i,.meter>span,.hbars i{transition:width 1s var(--ease)}
+/* Ambient depth: the dashboard glow drifts slowly */
+.page::before{content:"";position:fixed;inset:-20% -10% auto auto;width:60vw;height:60vw;max-width:780px;max-height:780px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-soft),transparent);filter:blur(30px);pointer-events:none;z-index:-1;animation:drift 22s ease-in-out infinite}
+/* Login: slow floating orbs behind the sign-in card */
+.login-art .orb{animation:drift 14s ease-in-out infinite}.login-art .orb:nth-child(2n){animation-duration:19s;animation-direction:reverse}
+.login-pane form,.login-pane>div{animation:rise .7s var(--ease) both}
+.loginlogo{animation:rise .8s var(--ease) both}
+/* A live dot that pulses wherever the page marks something as live */
+.live-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok)}.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:pulseDot 1.8s ease-out infinite}
+.powered img{transition:transform .35s var(--spring)}.powered a:hover img{transform:scale(1.08)}
+.powered img{height:22px;width:auto;border-radius:0}
+
+@media (max-width:720px){h2{font-size:29px}.page{padding:20px 16px 72px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

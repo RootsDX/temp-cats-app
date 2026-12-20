@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+pgdata
+*.log
+.DS_Store
+.pglite
+data
+.vercel
+*.tsbuildinfo

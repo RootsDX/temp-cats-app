@@ -1,0 +1,31 @@
+# Production-style stack: Postgres + CATS. Put a TLS-terminating proxy (see deploy/Caddyfile) in front.
+# Copy .env.example to .env and set at least JWT_SECRET, POSTGRES_PASSWORD and PUBLIC_URL first.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cats
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: cats
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cats"], interval: 10s, timeout: 5s, retries: 10 }
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://cats:${POSTGRES_PASSWORD}@db:5432/cats
+      NODE_ENV: production
+      TRUST_PROXY: "true"
+      SEED: ${SEED:-true}   # first start only: set to false after the first administrator is created, or load your own data
+    ports: ["127.0.0.1:4000:4000"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    profiles: [tls]
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    volumes: [./deploy/Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+volumes: { pgdata: {}, caddy: {} }

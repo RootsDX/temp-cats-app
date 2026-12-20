@@ -1,0 +1,13 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { Provider } from "./ctx";
+import App from "./App";
+import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource-variable/figtree/wght.css";
+import "./styles.css";
+import "./apple.css";
+import "./modern.css";
+import { registerSW } from "virtual:pwa-register";
+registerSW({ immediate: true });
+createRoot(document.getElementById("root")!).render(<StrictMode><BrowserRouter><Provider><App /></Provider></BrowserRouter></StrictMode>);

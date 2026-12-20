@@ -1,0 +1,11 @@
+# Replace with your host name; Caddy obtains and renews the certificate automatically.
+cats.example.com {
+	encode gzip
+	reverse_proxy app:4000
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+	request_body {
+		max_size 12MB
+	}
+}
