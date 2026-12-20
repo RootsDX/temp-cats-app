@@ -1,10 +1,10 @@
 # Deploying to Vercel
 
-The PWA (`client/`) is served as static files; the Express API (`server/`) runs as one serverless function (`api/index.mjs`).
+The PWA (`client/`) is served as static files; the Express API (`server/`) runs as the `server` service (entry `server/src/vercel.ts`, routed from `/api/*`).
 
 ## Steps
 1. Create a hosted PostgreSQL database (Neon, Supabase, Vercel Postgres) and copy its connection string.
-2. In Vercel: **Add New > Project**, import `RootsDX-Africa/temp-cats-app`. Leave the framework as *Other*; `vercel.json` sets the build.
+2. In Vercel: **Add New > Project**, import `RootsDX-Africa/temp-cats-app`. Keep the preset as *Services*; `vercel.json` defines the `client` and `server` services (the Dockerfile is ignored).
 3. Add environment variables (Production):
    - `DATABASE_URL` – the PostgreSQL connection string (required)
    - `JWT_SECRET` – a long random string, e.g. `openssl rand -hex 48` (required)

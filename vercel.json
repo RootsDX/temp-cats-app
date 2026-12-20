@@ -1,17 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build",
-  "outputDirectory": "client/dist",
-  "functions": {
-    "api/index.mjs": { "maxDuration": 60, "includeFiles": "server/dist/**" }
+  "services": {
+    "client": { "root": "client", "framework": "vite" },
+    "server": { "root": "server", "runtime": "node", "entrypoint": "src/vercel.ts" }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
-    { "source": "/((?!api/|static/|.*\\..*).*)", "destination": "/index.html" }
-  ],
-  "headers": [
-    { "source": "/(sw\\.js|index\\.html)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    { "source": "/api/(.*)", "destination": { "service": "server" } },
+    { "source": "/(.*)", "destination": { "service": "client" } }
   ]
 }
