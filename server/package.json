@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
+    "build:vercel": "node bundle-vercel.mjs",
     "start": "node dist/server.js",
     "seed": "tsx src/seed-cli.ts",
     "restore": "tsx src/restore-cli.ts",
@@ -40,6 +41,7 @@
     "@types/pg": "^8.11.6",
     "@types/qrcode": "^1.5.6",
     "@types/supertest": "^6.0.2",
+    "esbuild": "^0.28.2",
     "supertest": "^7.0.0",
     "tsx": "^4.16.0",
     "typescript": "^5.5.0",

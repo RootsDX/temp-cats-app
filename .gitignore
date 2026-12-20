@@ -10,3 +10,4 @@ pgdata
 data
 .vercel
 *.tsbuildinfo
+vercel-dist

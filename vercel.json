@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "client": { "root": "client", "framework": "vite" },
-    "server": { "root": "server", "runtime": "node", "entrypoint": "src/vercel.ts" }
+    "server": { "root": "server", "runtime": "node", "entrypoint": "vercel-dist/index.mjs", "buildCommand": "npm run build:vercel" }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "server" } },
